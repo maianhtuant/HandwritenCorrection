@@ -7,6 +7,19 @@ something wrong, you type the correct text and the model **fine-tunes on your co
 
 All recognition models are **trained from scratch**. No pretrained weights are downloaded.
 
+## Quick start
+
+```bash
+git clone https://github.com/maianhtuant/HandwritenCorrection.git && cd HandwritenCorrection
+python -m venv .venv && source .venv/bin/activate      # Python 3.10+; Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python predict.py images/testImage5.jpeg               # inference + grading with the included model
+jupyter notebook demo.ipynb                            # interactive demo
+```
+
+Trained checkpoints are included, so no training is needed to run the demo.
+Training code: `train.py` (see [Training](#training-reproducing-the-model)).
+
 ```
 photo ─► segmentation (lines / 2-D with fraction bars) ─► ResNet + BiLSTM + CTC reader
       ─► beam search, prefer well-formed equations ─► sympy step checker ─► RIGHT / WRONG
