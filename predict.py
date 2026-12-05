@@ -67,7 +67,7 @@ def main():
     for reason in reasons:
         print('  -', reason)
     if any(r['changed'] for r in rows):
-        print('  (Some rows were read with low confidence: look at the crops before recording the grade.)')
+        print('  (some rows are uncertain, check the crops)')
 
 
 if __name__ == '__main__':

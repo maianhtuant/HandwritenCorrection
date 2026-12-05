@@ -74,7 +74,6 @@ def main():
         print(f"Row {r['line']}: before={before[r['line']]!r}; after={after!r}; label={text!r}")
     print('Update accepted:', report['accepted'])
     print(json.dumps({k: v for k, v in report.items() if k != 'examples'}, indent=2))
-    print('These are training examples. Test on other images before claiming improved accuracy.')
 
 
 if __name__ == '__main__':

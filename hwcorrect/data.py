@@ -10,7 +10,7 @@ from torch.utils.data import DataLoader, Dataset
 from .config import HEIGHT, WIDTH
 
 
-# --------------------------------------------------------------------------- preprocessing
+# preprocessing
 def preprocess_line(image):
     """Any line image -> HEIGHT x WIDTH uint8 array, white ink on black, left aligned.
     The same function is used for training data and for images read at inference time."""
@@ -35,7 +35,7 @@ def fits_width(text):
     return len(text) + sum(a == b for a, b in zip(text, text[1:])) <= WIDTH // 4
 
 
-# --------------------------------------------------------------------------- synthetic lines
+# synthetic lines
 def draw_synthetic_line(text, digit_images, digit_labels, seed, digit_indices=None):
     """Render `text` like handwriting: MNIST images for digits, random pen strokes for
     x + - = %, variable gaps, uneven stroke width, crossed 7s and a random shear.
@@ -160,7 +160,7 @@ def draw_line_ext(text, images, labels, seed, idx):
     return Image.fromarray(np.hstack(pieces))
 
 
-# --------------------------------------------------------------------------- synthetic texts
+# synthetic texts
 def generate_equations(count, seed, used=None):
     """Unique linear equations in x in eight forms, e.g. '3x+5=20', '7=-2x+1', '4x-3=2x+9'.
     `used` is shared between splits so train and validation never contain the same equation."""
@@ -244,7 +244,7 @@ def render_split(texts, images, labels, seed):
     return np.stack(arrays), texts
 
 
-# --------------------------------------------------------------------------- augmentation
+# augmentation
 def augment_line(image):
     """mltu-style augmentation on a preprocessed line (white ink on black):
     random erode/dilate (pen width), blur/sharpen, scale, small rotate+shift, fainter ink, noise."""
@@ -279,7 +279,7 @@ def augment_line(image):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
-# --------------------------------------------------------------------------- batching
+# batching
 def to_tensor(array):
     """uint8 HxW array -> float tensor 1xHxW in [-1, 1]."""
     return torch.from_numpy(np.asarray(array, dtype=np.float32) / 127.5 - 1).unsqueeze(0)

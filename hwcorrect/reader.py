@@ -31,13 +31,13 @@ def _top_guess(model, image, device):
     return ranked[0][0] if ranked else ''
 
 
-# --------------------------------------------------------------------------- single line
+# single line
 def read_single_line(image, model, device):
     image = image.convert('RGB')
     return [{'line': 1, 'image': image, 'prediction': read_line_best(model, image, device), 'changed': False}]
 
 
-# --------------------------------------------------------------------------- line strips
+# line strips
 def _line_parts(seg, index):
     arr = np.asarray(seg['image'].convert('L'))
     lab, _ = ndimage.label(arr < 140, structure=np.ones((3, 3)))
@@ -128,7 +128,7 @@ def read_lines(page, model, device):
     return rows
 
 
-# --------------------------------------------------------------------------- 2-D page reader
+# 2-D page reader
 def _read_alts(items, lab, model, device, k=5):
     """Top-k readings of a piece. Flat strokes are decided by geometry ('=' if two are
     stacked, else '-'), tall strokes are '/', the other symbols are read by the model."""

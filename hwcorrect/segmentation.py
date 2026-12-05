@@ -5,7 +5,7 @@ from PIL import Image, ImageOps
 from scipy import ndimage
 
 
-# --------------------------------------------------------------------------- line strips
+# line strips
 def segment_handwritten_lines(image, min_component_area=8):
     """Split a page into horizontal line crops. Components are grouped by vertical centre;
     small marks join the nearest line; a narrow cluster far left (a circled problem number)
@@ -84,7 +84,7 @@ def segment_handwritten_lines(image, min_component_area=8):
     return result
 
 
-# --------------------------------------------------------------------------- whole-page components
+# whole-page components
 def page_components(page, ink_margin=45):
     """Connected ink components of the whole page. The threshold is relative to the paper
     brightness (90th percentile), which keeps thin, faint '=' strokes."""
