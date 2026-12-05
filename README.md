@@ -186,3 +186,9 @@ so these numbers are probably better than what you'd get in practice.
   problems on one page break the segmentation (`--crop` can help).
 - It can only read characters that are in the model's alphabet.
 - The before/after numbers after a correction are measured on the corrections themselves, not on new images.
+
+## Use of AI tools
+
+I used AI tools (Claude) as an assistant during this project: for suggestions on the approach and
+code, for help fixing errors, for refactoring the Colab notebook into the scripts and `hwcorrect/`
+package, and for writing this README. I reviewed, tested and can explain all of the submitted code.
