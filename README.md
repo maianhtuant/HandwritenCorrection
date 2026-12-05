@@ -55,7 +55,7 @@ RESULT: RIGHT
 │   └── corrections.py      store corrections, safe fine-tuning with before/after snapshots
 ├── checkpoints/          trained models (mltu_resnet_slash.pt = final) + *_history.csv
 ├── images/               test photos
-└── notebooks/development_colab.ipynb   original Colab notebook the code was developed in (with outputs)
+└── notebooks/development_colab.ipynb   original Colab notebook that produced the checkpoints (with outputs)
 ```
 
 ## Installation
@@ -106,7 +106,9 @@ and plots the saved training curves.
 
 ### Training (reproducing the model)
 
-Run the stages in order. Each stage starts from the previous checkpoint:
+The included checkpoints were produced by the original Colab notebook
+(`notebooks/development_colab.ipynb`, outputs kept as the training record). `train.py` runs the same
+pipeline as a script. Run the stages in order. Each stage starts from the previous checkpoint:
 
 | Stage | Command | Data | Output |
 |---|---|---|---|
@@ -160,7 +162,7 @@ corrections increases. Before/after snapshots and a JSON report are saved for ev
 
 ## Results
 
-The models were trained on Google Colab (NVIDIA L4) and are included in `checkpoints/`.
+The models were trained on Google Colab (NVIDIA L4) with `notebooks/development_colab.ipynb` and are included in `checkpoints/`.
 The numbers are validation metrics at the saved (best) epoch, taken from the `*_history.csv` files.
 CER = character error rate (lower is better). Exact = whole line read correctly.
 
