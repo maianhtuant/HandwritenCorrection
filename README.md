@@ -50,6 +50,7 @@ RESULT: RIGHT
 Python 3.10+.
 
 ```bash
+git clone https://github.com/maianhtuant/HandwritenCorrection.git && cd HandwritenCorrection
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
@@ -86,7 +87,7 @@ The base checkpoint is never overwritten.
 
 ### Demo notebook
 
-`jupyter notebook demo.ipynb` (or open it in Colab and set `REPO_URL` in the first cell).
+`jupyter notebook demo.ipynb` (or open it in Colab; the first cell clones the repo).
 It loads the model, shows the row crops, grades them, gives an editable correction form,
 and plots the saved training curves.
 
@@ -103,7 +104,7 @@ Run the stages in order. Each stage starts from the previous checkpoint:
 
 MNIST and IAM Words (~1 GB) are downloaded into `data/` on the first run (or pass `--iam-zip`
 with an existing `IAM_Words.zip`). A GPU is strongly recommended. In Colab:
-`!git clone <repo> && cd <repo> && pip install -r requirements.txt && python train.py --stage base`.
+`!git clone https://github.com/maianhtuant/HandwritenCorrection.git && cd HandwritenCorrection && pip install -r requirements.txt && python train.py --stage base`.
 Seeds are fixed, and every stage writes `<name>_history.csv` with validation CER and exact match per epoch.
 Useful flags: `--epochs`, `--batch`, `--workers`, `--init <checkpoint>`, `--no-iam`.
 
