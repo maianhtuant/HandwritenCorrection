@@ -1,0 +1,10 @@
+torch>=2.1
+torchvision>=0.16      # only for downloading MNIST digit images during training
+numpy
+pandas
+Pillow>=9.1
+scipy
+sympy
+ipywidgets
+jupyter
+matplotlib             # training curves in demo.ipynb

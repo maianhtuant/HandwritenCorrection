@@ -1,0 +1,14 @@
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.venv/
+
+# Downloaded / cached datasets (MNIST, IAM) and generated outputs
+data/
+outputs/
+*.zip
+*.npz
+
+# Per-user correction history and update snapshots
+human_corrections/
+checkpoints/corrections/
